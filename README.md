@@ -47,7 +47,27 @@ Gerçek zamanlı güncellemeler için SignalR kullandım (`TrackingHub`, adres: 
 - **Frontend (`cargotrack-web/`):** React + Vite, React Router, her isteğe token ekleyen Axios interceptor, `@microsoft/signalr`, Nginx (`nginx:alpine`).
 - **Sayfalama:** Liste ucunda `pageNumber` ve `pageSize` parametreleriyle `PagedResult<T>` yapısı kullanılıyor; arama ve durum filtresi destekleniyor.
 
+## Çalıştırma (Docker Compose)
+
 Bilgisayarda **Docker Desktop**'ın açık olması yeterli. Ayrıca `.NET`, `PostgreSQL` veya `Node.js` kurmak gerekmiyor. `5432`, `5146` ve `3000` portlarının boş olduğundan emin olun.
+
+```bash
+git clone [https://github.com/BayGuness/CargoTrack.git](https://github.com/BayGuness/CargoTrack.git)
+cd CargoTrack
+docker compose up --build -d
+```
+
+İlk çalıştırmada imajlar ineceği için biraz sürebilir. Servislerin ayakta olup olmadığını kontrol etmek için:
+
+```bash
+docker compose ps
+```
+
+Üç konteyner (`cargotrack-db`, `cargotrack-api`, `cargotrack-web`) çalıştıktan sonra:
+
+- **Web arayüzü:** http://localhost:3000
+- **API test arayüzü (Scalar):** http://localhost:5146/scalar
+- **PostgreSQL:** `localhost:5432` (`cargotrack_db`)
 
 Veritabanı boş açılsa bile API ilk kalkarken migration ve `DbSeeder` çalıştırıp tabloları ve başlangıç kayıtlarını otomatik oluşturuyor. Durdurmak için:
 
